@@ -1,0 +1,121 @@
+nav {
+  .btn {
+    transition: 0.2s;
+
+    &:hover {
+      color: #232d3f !important;
+      background: white !important;
+      transition: 0.3s !important;
+    }
+  }
+}
+
+.home {
+  background-image: url("./../../../assets/layered-waves-haikei.svg");
+  background-size: cover;
+  background-position: center;
+
+  .home-wrapper {
+    .left {
+      img {
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 3px 8px;
+        transition: 0.3s;
+
+        &:hover {
+          transform: scale(1.05);
+          transition: 0.3s;
+        }
+      }
+    }
+
+    .right-side {
+      display: flex;
+      width: 50%;
+      justify-content: space-evenly;
+      align-items: start;
+      gap: 10px;
+
+      .card-container {
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 3px 8px;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: 0.2s;
+        margin-top: 20px;
+
+        .logo {
+          display: grid;
+          place-items: center;
+          width: 200px;
+          height: 200px;
+          background: white;
+        }
+        .description {
+          color: white;
+          text-align: center;
+          padding: 8px;
+          width: 200px;
+          height: 120px;
+          background: #232d3f;
+        }
+
+        &:hover {
+          transform: scale(1.05);
+          transition: 0.3s;
+        }
+      }
+
+      button {
+        box-shadow: rgba(0, 0, 0, 0.4) 0px 3px 8px;
+        margin-top: 20px;
+        transition: 0.2s;
+
+        &:hover {
+          background: #232d3f !important;
+          border: solid 1px !important;
+          color: white !important;
+          transition: 0.3s !important;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 922px) {
+  .home .home-wrapper {
+    margin-top: 10px !important;
+    gap: 0px !important;
+
+    .right-side {
+      gap: 30px !important;
+
+      .card-container {
+        border-radius: 10px;
+        margin-top: 0px;
+        .logo {
+          width: 150px;
+          height: 150px;
+        }
+        .description {
+          display: none;
+          width: 150px;
+          height: 120px;
+        }
+      }
+
+      button {
+        margin-top: 10px !important;
+        min-width: 150px !important;
+      }
+    }
+
+    margin-top: 0 !important;
+
+    .left {
+      max-width: 320px !important;
+
+      img {
+        height: 190px;
+      }
+    }
+  }
+}
