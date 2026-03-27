@@ -12,6 +12,10 @@ var transporter = nodemailer.createTransport({
     }
 });
 
+const storagePublicBaseUrl = process.env.STORAGE_PUBLIC_BASE_URL || 'http://localhost:9000/visitation-assets';
+const webAppUrl = process.env.WEB_APP_URL || 'http://localhost:8080';
+const companyLogoUrl = process.env.COMPANY_LOGO_URL || `${storagePublicBaseUrl}/minang-techno/MT_black.png`;
+
 const sendQREmailHandler = async (req, res) => {
     const id = req.params.id;
     const visitorData = await visitorModel.findByPk(id, {
@@ -101,7 +105,7 @@ const OTPEmailTemplate = (otpCode) => {
                                   <table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; margin-top: 30px; border-radius: 8px; box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);">
                                       <tr>
                                           <td align="center" style="padding: 20px 0;">
-                                              <img style="width : 120px;" src="https://storage.googleapis.com/asa-file-storage/minang-techno/MT_black.png" alt="Company Logo" style="max-width: 200px;">
+                                              <img style="width : 120px;" src="${companyLogoUrl}" alt="Company Logo" style="max-width: 200px;">
                                           </td>
                                       </tr>
                                       <tr>
@@ -131,7 +135,7 @@ const OTPEmailTemplate = (otpCode) => {
                                       </tr>
                                       <tr>
                                           <td align="center" style="padding: 40px 0;">
-                                              <a href="https://ai-security-app-xqsfr2c4aq-et.a.run.app/visit-company/otp?otp=${otpCode}" style="background-color: #007BFF; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Verify Your Email</a>
+                                              <a href="${webAppUrl}/visit-company/otp?otp=${otpCode}" style="background-color: #007BFF; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Verify Your Email</a>
                                           </td>
                                       </tr>
                                   </table>
@@ -202,7 +206,7 @@ const QREmailTemplate = (visitorData) => {
                   <body>
                       <div class="content">
                           <div class="company-logo">
-                              <img src="https://storage.googleapis.com/asa-file-storage/minang-techno/MT_black.png" alt="Company Logo">
+                              <img src="${companyLogoUrl}" alt="Company Logo">
                           </div>
                           <div class="message">Congratulations on Your Registration</div>
                           <div class="user-card">
@@ -212,9 +216,9 @@ const QREmailTemplate = (visitorData) => {
                               <p>Your Origin: <strong>${visitorData.origin.companyName}</strong></p>
                               <p>Your destination: <strong>${visitorData.destination.companyName}</strong></p>
                               <div class="qr-image">
-                                  <img src="https://storage.googleapis.com/asa-file-storage/${visitorData.qrPath}" alt="User Image">
+                                  <img src="${storagePublicBaseUrl}/${visitorData.qrPath}" alt="User Image">
                               </div>
-                              <a href="https://ai-security-app-xqsfr2c4aq-et.a.run.app/visitor/track?id=${visitorData.id}" style="background-color: #007BFF; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Track Your Visitation</a>
+                              <a href="${webAppUrl}/visitor/track?id=${visitorData.id}" style="background-color: #007BFF; color: #ffffff; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">Track Your Visitation</a>
 
                           </div>
                           <p style="color: #666666; font-size: 16px; margin-top: 20px;">

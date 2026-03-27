@@ -7,7 +7,7 @@ A visitor management system with AI-powered face recognition. Tracks visitor che
 ```
 Web (Angular:8080)  -->  API (Express:3000)  -->  PostgreSQL (:5432)
                                               -->  ML Service (FastAPI:8000)
-                                              -->  Google Cloud Storage
+                                              -->  MinIO Object Storage (:9000)
 ```
 
 | Service | Tech Stack | Directory |
@@ -84,6 +84,9 @@ docker compose up --build
 # API:  http://localhost:3000
 # ML:   http://localhost:8000
 # DB:   localhost:5432
+# MinIO API: http://localhost:9000
+# MinIO Console: http://localhost:9001
+# MinIO bucket is auto-created and seeded with the company logo on startup
 ```
 
 ## Development

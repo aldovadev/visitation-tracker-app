@@ -31,6 +31,38 @@ services:
     networks:
       - app-network
 
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - app-network
+
+  minio-init:
+    image: minio/mc:latest
+    restart: "no"
+    depends_on:
+      minio:
+        condition: service_started
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-visitation-assets}
+    entrypoint: ["/bin/sh", "/init.sh"]
+    volumes:
+      - ./scripts/minio/init.sh:/init.sh:ro
+      - ./apps/web/src/assets/MT.png:/seed/MT.png:ro
+    networks:
+      - app-network
+
   api:
     build:
       context: ./apps/api
@@ -45,6 +77,8 @@ services:
         condition: service_healthy
       ml:
         condition: service_started
+      minio-init:
+        condition: service_completed_successfully
     networks:
       - app-network
 
@@ -64,6 +98,7 @@ volumes:
   pgdata:
   ml-visitor-data:
   ml-employee-data:
+  minio-data:
 
 networks:
   app-network:
