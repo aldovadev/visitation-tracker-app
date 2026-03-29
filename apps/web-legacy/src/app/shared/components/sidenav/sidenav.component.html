@@ -1,0 +1,77 @@
+<nz-layout class="operator-shell">
+  <nz-sider class="operator-sider" nzBreakpoint="lg" nzCollapsible [(nzCollapsed)]="isCollapsed" [nzTrigger]="null"
+    nzWidth="284px">
+    <div class="operator-brand" routerLink="/dashboard">
+      <div class="operator-brand__wordmark">VISITRACK</div>
+      <div class="operator-brand__caption">Operations control center</div>
+    </div>
+
+    <div *ngIf="!isCollapsed" class="operator-profile-card">
+      <nz-avatar [nzSize]="44" nzIcon="user"></nz-avatar>
+      <div class="operator-profile-card__text">
+        <div class="operator-profile-card__role">{{ userRole }}</div>
+        <div class="operator-profile-card__email">{{ email }}</div>
+      </div>
+    </div>
+
+    <div *ngIf="!isCollapsed" class="operator-nav-label">Workspace</div>
+
+    <ul nz-menu nzTheme="dark" nzMode="inline" class="operator-menu">
+      <li nz-menu-item routerLink="/dashboard" routerLinkActive="ant-menu-item-selected"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <span nz-icon nzType="dashboard"></span>
+        <span>Dashboard</span>
+      </li>
+      <li *ngIf="userRole === 'Admin'" nz-menu-item routerLink="user-management"
+        routerLinkActive="ant-menu-item-selected">
+        <span nz-icon nzType="user"></span>
+        <span>Company Accounts</span>
+      </li>
+      <li *ngIf="canAccessOperations" nz-menu-item routerLink="visitor-management"
+        routerLinkActive="ant-menu-item-selected">
+        <span nz-icon nzType="audit"></span>
+        <span>Visitor Queue</span>
+        <nz-badge *ngIf="incomingData > 0" nzSize="small" [nzCount]="incomingData"></nz-badge>
+      </li>
+      <li *ngIf="canAccessOperations" nz-menu-item routerLink="employee-management"
+        routerLinkActive="ant-menu-item-selected">
+        <span nz-icon nzType="team"></span>
+        <span>Employee Directory</span>
+      </li>
+      <li *ngIf="canAccessOperations" nz-menu-item routerLink="camera-management"
+        routerLinkActive="ant-menu-item-selected">
+        <span nz-icon nzType="camera"></span>
+        <span>Recognition Console</span>
+      </li>
+      <li nz-menu-item (click)="logout()" class="operator-menu__logout">
+        <span nz-icon nzType="logout"></span>
+        <span>Logout</span>
+      </li>
+    </ul>
+  </nz-sider>
+
+  <nz-layout>
+    <nz-header class="operator-header">
+      <button nz-button nzType="default" class="operator-header__toggle" (click)="isCollapsed = !isCollapsed">
+        <span nz-icon [nzType]="isCollapsed ? 'menu-unfold' : 'menu-fold'"></span>
+      </button>
+
+      <div class="operator-header__meta">
+        <div class="visitrack-pill">VISITRACK internal workspace</div>
+        <h1 class="operator-header__title">{{ activePageTitle }}</h1>
+        <p class="operator-header__description">{{ activePageDescription }}</p>
+      </div>
+
+      <div class="operator-header__identity">
+        <div class="operator-header__identity-label">Signed in</div>
+        <div class="operator-header__identity-email">{{ email }}</div>
+      </div>
+    </nz-header>
+
+    <nz-content class="operator-surface">
+      <div class="operator-page">
+        <router-outlet></router-outlet>
+      </div>
+    </nz-content>
+  </nz-layout>
+</nz-layout>

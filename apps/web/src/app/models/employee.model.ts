@@ -9,7 +9,7 @@ export interface NewEmployee {
   employeeId: string;
 }
 
-export interface employeeData {
+export interface EmployeeData {
   id: string;
   name: string;
   email: string;
@@ -22,8 +22,5 @@ export interface employeeData {
   photoPath: string;
   createdAt: string;
   updatedAt: string;
-  company: {
-    companyName: string
-  };
+  company: { companyName: string };
 }
-

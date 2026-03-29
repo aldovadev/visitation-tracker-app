@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap');
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "@spartan-ng/brain/hlm-tailwind-preset.css";
+
+:root {
+  color-scheme: light;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-heading: 'Sora', 'Space Grotesk', sans-serif;
+  --radius: 0.625rem;
+
+  --background: oklch(0.985 0.002 240);
+  --foreground: oklch(0.165 0.025 245);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.165 0.025 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.165 0.025 245);
+  --primary: oklch(0.35 0.1 245);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.96 0.005 240);
+  --secondary-foreground: oklch(0.2 0.025 245);
+  --muted: oklch(0.96 0.005 240);
+  --muted-foreground: oklch(0.52 0.015 245);
+  --accent: oklch(0.62 0.15 220);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.92 0.005 240);
+  --input: oklch(0.92 0.005 240);
+  --ring: oklch(0.62 0.15 220);
+  --sidebar: oklch(0.165 0.025 245);
+  --sidebar-foreground: oklch(0.92 0 0);
+  --sidebar-primary: oklch(0.62 0.15 220);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0.025 245);
+  --sidebar-accent-foreground: oklch(0.92 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.15 220);
+  --chart-1: oklch(0.62 0.15 220);
+  --chart-2: oklch(0.35 0.1 245);
+  --chart-3: oklch(0.55 0.12 165);
+  --chart-4: oklch(0.72 0.1 220);
+  --chart-5: oklch(0.45 0.08 245);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.125 0.02 245);
+  --foreground: oklch(0.96 0 0);
+  --card: oklch(0.17 0.02 245);
+  --card-foreground: oklch(0.96 0 0);
+  --popover: oklch(0.17 0.02 245);
+  --popover-foreground: oklch(0.96 0 0);
+  --primary: oklch(0.62 0.15 220);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.22 0.02 245);
+  --secondary-foreground: oklch(0.96 0 0);
+  --muted: oklch(0.22 0.02 245);
+  --muted-foreground: oklch(0.65 0.01 245);
+  --accent: oklch(0.62 0.15 220);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.62 0.15 220);
+  --sidebar: oklch(0.125 0.02 245);
+  --sidebar-foreground: oklch(0.96 0 0);
+  --sidebar-primary: oklch(0.62 0.15 220);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.22 0.02 245);
+  --sidebar-accent-foreground: oklch(0.96 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.15 220);
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Button engagement: hover lift + active press */
+[hlmBtn] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[hlmBtn]:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px oklch(0 0 0 / 10%);
+}
+
+[hlmBtn]:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.dark [hlmBtn]:not(:disabled):hover {
+  box-shadow: 0 4px 16px oklch(0.62 0.15 220 / 15%);
+}
+
+/* Animated hero background: mesh gradient */
+@keyframes mesh-drift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  25% {
+    background-position: 50% 0%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  75% {
+    background-position: 50% 100%;
+  }
+}
+
+@keyframes blob-float-1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -40px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+@keyframes blob-float-2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(-40px, 30px) scale(1.08);
+  }
+
+  66% {
+    transform: translate(20px, -30px) scale(0.92);
+  }
+}
+
+@keyframes blob-float-3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(25px, 35px) scale(0.96);
+  }
+
+  66% {
+    transform: translate(-35px, -25px) scale(1.04);
+  }
+}
+
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, oklch(0.62 0.15 220 / 12%) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, oklch(0.35 0.1 245 / 10%) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, oklch(0.55 0.12 165 / 8%) 0%, transparent 50%);
+  background-size: 200% 200%;
+  animation: mesh-drift 20s ease-in-out infinite;
+}
+
+.dark .hero-mesh {
+  background: radial-gradient(ellipse at 20% 50%, oklch(0.62 0.15 220 / 8%) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, oklch(0.35 0.1 245 / 6%) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, oklch(0.55 0.12 165 / 5%) 0%, transparent 50%);
+  background-size: 200% 200%;
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-blob-1 {
+  width: 400px;
+  height: 400px;
+  background: oklch(0.62 0.15 220 / 15%);
+  top: -10%;
+  left: 10%;
+  animation: blob-float-1 14s ease-in-out infinite;
+}
+
+.hero-blob-2 {
+  width: 350px;
+  height: 350px;
+  background: oklch(0.35 0.1 245 / 12%);
+  bottom: -5%;
+  right: 10%;
+  animation: blob-float-2 18s ease-in-out infinite;
+}
+
+.hero-blob-3 {
+  width: 300px;
+  height: 300px;
+  background: oklch(0.55 0.12 165 / 10%);
+  top: 40%;
+  left: 50%;
+  animation: blob-float-3 22s ease-in-out infinite;
+}
+
+.dark .hero-blob-1 {
+  background: oklch(0.62 0.15 220 / 10%);
+}
+
+.dark .hero-blob-2 {
+  background: oklch(0.35 0.1 245 / 8%);
+}
+
+.dark .hero-blob-3 {
+  background: oklch(0.55 0.12 165 / 7%);
+}

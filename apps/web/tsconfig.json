@@ -1,31 +1,114 @@
-/* To learn more about this file see: https://angular.io/config/tsconfig. */
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
-    "outDir": "./dist/out-tsc",
-    "forceConsistentCasingInFileNames": true,
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "sourceMap": true,
-    "declaration": false,
-    "downlevelIteration": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
     "importHelpers": true,
     "target": "ES2022",
-    "module": "ES2022",
-    "useDefineForClassFields": false,
-    "lib": ["ES2022", "dom"],
-    "skipLibCheck": true
+    "module": "preserve",
+    "paths": {
+      "@spartan-ng/helm/button": [
+        "./src/app/components/ui/button/src/index.ts"
+      ],
+      "@spartan-ng/helm/utils": [
+        "./src/app/components/ui/utils/src/index.ts"
+      ],
+      "@spartan-ng/helm/card": [
+        "./src/app/components/ui/card/src/index.ts"
+      ],
+      "@spartan-ng/helm/input": [
+        "./src/app/components/ui/input/src/index.ts"
+      ],
+      "@spartan-ng/helm/label": [
+        "./src/app/components/ui/label/src/index.ts"
+      ],
+      "@spartan-ng/helm/select": [
+        "./src/app/components/ui/select/src/index.ts"
+      ],
+      "@spartan-ng/helm/icon": [
+        "./src/app/components/ui/icon/src/index.ts"
+      ],
+      "@spartan-ng/helm/tabs": [
+        "./src/app/components/ui/tabs/src/index.ts"
+      ],
+      "@spartan-ng/helm/table": [
+        "./src/app/components/ui/table/src/index.ts"
+      ],
+      "@spartan-ng/helm/dialog": [
+        "./src/app/components/ui/dialog/src/index.ts"
+      ],
+      "@spartan-ng/helm/sheet": [
+        "./src/app/components/ui/sheet/src/index.ts"
+      ],
+      "@spartan-ng/helm/badge": [
+        "./src/app/components/ui/badge/src/index.ts"
+      ],
+      "@spartan-ng/helm/avatar": [
+        "./src/app/components/ui/avatar/src/index.ts"
+      ],
+      "@spartan-ng/helm/skeleton": [
+        "./src/app/components/ui/skeleton/src/index.ts"
+      ],
+      "@spartan-ng/helm/separator": [
+        "./src/app/components/ui/separator/src/index.ts"
+      ],
+      "@spartan-ng/helm/form-field": [
+        "./src/app/components/ui/form-field/src/index.ts"
+      ],
+      "@spartan-ng/helm/dropdown-menu": [
+        "./src/app/components/ui/dropdown-menu/src/index.ts"
+      ],
+      "@spartan-ng/helm/pagination": [
+        "./src/app/components/ui/pagination/src/index.ts"
+      ],
+      "@spartan-ng/helm/progress": [
+        "./src/app/components/ui/progress/src/index.ts"
+      ],
+      "@spartan-ng/helm/checkbox": [
+        "./src/app/components/ui/checkbox/src/index.ts"
+      ],
+      "@spartan-ng/helm/switch": [
+        "./src/app/components/ui/switch/src/index.ts"
+      ],
+      "@spartan-ng/helm/textarea": [
+        "./src/app/components/ui/textarea/src/index.ts"
+      ],
+      "@spartan-ng/helm/spinner": [
+        "./src/app/components/ui/spinner/src/index.ts"
+      ],
+      "@spartan-ng/helm/tooltip": [
+        "./src/app/components/ui/tooltip/src/index.ts"
+      ],
+      "@spartan-ng/helm/breadcrumb": [
+        "./src/app/components/ui/breadcrumb/src/index.ts"
+      ],
+      "@spartan-ng/helm/alert": [
+        "./src/app/components/ui/alert/src/index.ts"
+      ],
+      "@spartan-ng/helm/sonner": [
+        "./src/app/components/ui/sonner/src/index.ts"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  }
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
 }

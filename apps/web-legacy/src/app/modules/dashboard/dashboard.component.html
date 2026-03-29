@@ -1,0 +1,91 @@
+<div class="management-shell dashboard-page">
+  <section class="operator-page-header">
+    <div class="operator-page-heading">
+      <div class="visitrack-pill">Live operational summary</div>
+      <h2 class="operator-page-title">Current movement across your visitation workflow</h2>
+      <p class="operator-page-description">
+        Replace guesswork with current signals from visitor approvals, employee enrollment, and the recognition-ready
+        operational queue.
+      </p>
+    </div>
+
+    <div class="operator-page-actions">
+      <button nz-button nzType="default" class="operator-toolbar-button" (click)="refreshDashboard()"
+        [disabled]="isLoading">
+        <span nz-icon nzType="reload"></span>
+        Refresh snapshot
+      </button>
+    </div>
+  </section>
+
+  <div class="dashboard-page__meta">
+    <div class="dashboard-page__timestamp">Last update: {{ lastUpdatedLabel }}</div>
+  </div>
+
+  <nz-skeleton *ngIf="isLoading" [nzActive]="true" [nzParagraph]="{ rows: 8 }"></nz-skeleton>
+
+  <ng-container *ngIf="!isLoading">
+    <section class="dashboard-metrics">
+      <article class="dashboard-metric-card operator-card" *ngFor="let metric of metrics"
+        [attr.data-tone]="metric.tone">
+        <div class="dashboard-metric-card__icon">
+          <span nz-icon [nzType]="metric.icon"></span>
+        </div>
+        <div class="dashboard-metric-card__body">
+          <div class="dashboard-metric-card__label">{{ metric.title }}</div>
+          <div class="dashboard-metric-card__value">{{ metric.value }}</div>
+          <div class="dashboard-metric-card__caption">{{ metric.caption }}</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="dashboard-chart-card operator-card operator-card--section">
+        <div class="dashboard-card-header">
+          <div>
+            <h3>Six-month closure trend</h3>
+            <p>Finished and rejected visits now reflect current records instead of placeholder analytics.</p>
+          </div>
+        </div>
+
+        <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart" [xaxis]="chartOptions.xaxis"
+          [stroke]="chartOptions.stroke" [tooltip]="chartOptions.tooltip" [dataLabels]="chartOptions.dataLabels"
+          [fill]="chartOptions.fill" [grid]="chartOptions.grid" [legend]="chartOptions.legend"
+          [colors]="chartOptions.colors"></apx-chart>
+      </article>
+
+      <article class="dashboard-side-stack">
+        <section class="dashboard-status-card operator-card operator-card--section">
+          <div class="dashboard-card-header">
+            <div>
+              <h3>Status balance</h3>
+              <p>Current count of visitors in each stage of the approval and completion lifecycle.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-status-list">
+            <div class="dashboard-status-row" *ngFor="let item of statusBreakdown" [attr.data-accent]="item.accent">
+              <div class="dashboard-status-row__label">{{ item.label }}</div>
+              <div class="dashboard-status-row__value">{{ item.value }}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-chart-card dashboard-chart-card--compact operator-card operator-card--section">
+          <div class="dashboard-card-header">
+            <div>
+              <h3>Queue composition</h3>
+              <p>Quick comparison of current workload across each visitor status bucket.</p>
+            </div>
+          </div>
+
+          <apx-chart [series]="barOptions.series" [chart]="barOptions.chart" [dataLabels]="barOptions.dataLabels"
+            [plotOptions]="barOptions.plotOptions" [xaxis]="barOptions.xaxis" [colors]="barOptions.colors"
+            [grid]="barOptions.grid"></apx-chart>
+        </section>
+      </article>
+    </section>
+  </ng-container>
+
+  <footer class="management-footer">VISITRACK digital visitation platform</footer>
+</div>

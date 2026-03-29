@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
+import { accessTokenSecret } from '../utils/tokenSecrets.js';
 
 dotenv.config();
 
@@ -14,7 +15,7 @@ const verifyToken = (req, res, next) => {
 
     const token = authHeader.split(' ')[1];
 
-    jwt.verify(token, process.env.ACCESS_TOKEN_SECRET, (err, decoded) => {
+    jwt.verify(token, accessTokenSecret, (err, decoded) => {
         if (err)
             return res.status(403).send({
                 message: 'Access token needed to get this access',

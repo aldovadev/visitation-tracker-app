@@ -6,8 +6,6 @@ services:
       POSTGRES_DB: ${DB_NAME:-visitation_tracker}
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASS:-postgres}
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     networks:
@@ -31,6 +29,21 @@ services:
     networks:
       - app-network
 
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - app-network
+
   api:
     build:
       context: ./apps/api
@@ -44,6 +57,8 @@ services:
       db:
         condition: service_healthy
       ml:
+        condition: service_started
+      minio:
         condition: service_started
     networks:
       - app-network
@@ -64,6 +79,7 @@ volumes:
   pgdata:
   ml-visitor-data:
   ml-employee-data:
+  minio-data:
 
 networks:
   app-network:

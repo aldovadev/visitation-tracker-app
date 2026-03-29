@@ -6,7 +6,10 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon --delay 500ms src/index.js"
+    "dev": "nodemon --delay 500ms src/index.js",
+    "seed:admin": "node src/scripts/seedAdmin.js",
+    "seed:data": "node src/scripts/seedAdmin.js",
+    "seed:demo": "node src/scripts/seedDemo.js"
   },
   "keywords": [
     "express.js",
@@ -16,7 +19,6 @@
   "author": "aldovadev",
   "license": "MIT",
   "dependencies": {
-    "@google-cloud/storage": "^7.2.0",
     "axios": "^1.5.1",
     "bcrypt": "^5.1.1",
     "compression": "^1.7.4",
@@ -31,6 +33,7 @@
     "joi": "^17.10.2",
     "jsonwebtoken": "^9.0.2",
     "moment": "^2.29.4",
+    "minio": "^8.0.6",
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^6.9.6",
     "nodemon": "^3.0.1",

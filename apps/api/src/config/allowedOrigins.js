@@ -1,7 +1,6 @@
 const allowedOrigins = [
-  '*',
-  'http://localhost:8080',
-  'http://localhost:4200',
+  /^http:\/\/localhost:\d+$/,
+  /^http:\/\/127\.0\.0\.1:\d+$/,
   'http://web:8080',
   'http://ml:8000'
 ];
