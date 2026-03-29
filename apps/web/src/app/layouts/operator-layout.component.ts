@@ -61,8 +61,8 @@ import { LogoComponent } from '../components/shared/logo.component';
         @if (!collapsed()) {
           <div class="border-b border-sidebar-border p-4">
             <div class="flex items-center gap-3">
-              <span hlmAvatar variant="small">
-                <span hlmAvatarFallback class="bg-sidebar-accent text-sidebar-accent-foreground text-xs">
+              <span hlmAvatar>
+                <span hlmAvatarFallback class="bg-sidebar-accent text-sidebar-accent-foreground">
                   {{ userInitials() }}
                 </span>
               </span>
@@ -100,7 +100,7 @@ import { LogoComponent } from '../components/shared/logo.component';
         <!-- Logout -->
         <div class="border-t border-sidebar-border p-2">
           <button (click)="logout()"
-                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground/70 transition-colors hover:bg-destructive/10 hover:text-destructive"
+                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground/50 transition-all hover:bg-rose-500/15 hover:text-rose-400 active:bg-rose-500/25"
                   [class.justify-center]="collapsed()">
             <ng-icon name="lucideLogOut" class="h-5 w-5 shrink-0" />
             @if (!collapsed()) {
@@ -129,8 +129,8 @@ import { LogoComponent } from '../components/shared/logo.component';
               <p class="text-sm font-medium">{{ userName() }}</p>
               <p class="text-xs text-muted-foreground">{{ userEmail() }}</p>
             </div>
-            <span hlmAvatar variant="small">
-              <span hlmAvatarFallback class="text-xs">{{ userInitials() }}</span>
+            <span hlmAvatar>
+              <span hlmAvatarFallback>{{ userInitials() }}</span>
             </span>
           </div>
         </header>

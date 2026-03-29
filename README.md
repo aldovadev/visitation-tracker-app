@@ -1,24 +1,91 @@
+<div align="center">
+
+<img src="apps/web/public/favicon.svg" alt="VISITRACK" width="80" height="80" />
+
 # VISITRACK
 
-VISITRACK is a visitation platform that combines visit scheduling, OTP-based visitor verification, QR delivery, and face-recognition workflows across a web app, REST API, and ML service.
+Visitor management platform with OTP verification, QR delivery, and face recognition.
 
-## What the app does
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Angular](https://img.shields.io/badge/Angular-21-dd0031.svg)](https://angular.dev)
+[![Express](https://img.shields.io/badge/Express-4.18-000000.svg)](https://expressjs.com)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.87-009688.svg)](https://fastapi.tiangolo.com)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ed.svg)](https://docs.docker.com/compose)
 
-VISITRACK supports two main flows.
+</div>
 
-The public visitor flow:
-1. A guest fills out visit details from the public registration page.
-2. The API sends an OTP email and the guest confirms the request from the `/visitor/otp` screen.
-3. After verification, the guest uploads a selfie so the recognition service can match the visit later.
-4. The API stores visitor assets in MinIO, generates a QR-based confirmation email, and saves the visit in PostgreSQL.
-5. The guest can later track the visit from the public tracking page by visitor ID.
+---
 
-The operator flow:
-1. Company users log in from the web dashboard.
-2. They manage visitor queues, employees, users, and camera-based recognition screens.
-3. Employee photos can be uploaded and prepared for recognition.
-4. The API can reset and train the ML service with current visitor data.
+## Table of Contents
+
+- [About](#about)
+- [Built With](#built-with)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Repository Layout](#repository-layout)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Environment](#environment)
+  - [Run with Docker Compose](#run-with-docker-compose)
+  - [Run Services Individually](#run-services-individually)
+  - [Run Locally without Docker](#run-locally-without-docker)
+- [Admin Seed](#admin-seed)
+- [API Reference](#api-reference)
+  - [REST API](#rest-api)
+  - [ML Service](#ml-service)
+- [Data Model](#data-model)
+- [Development Rules](#development-rules)
+- [Verification Guidance](#verification-guidance)
+- [License](#license)
+
+---
+
+## About
+
+VISITRACK combines visit scheduling, OTP-based visitor verification, QR delivery, and face-recognition workflows across a web app, REST API, and ML service.
+
+**Public visitor flow:**
+1. Guest fills out visit details from the public registration page.
+2. API sends an OTP email; guest confirms from the `/visitor/otp` screen.
+3. Guest uploads a selfie for face recognition matching.
+4. API stores assets in MinIO, generates a QR confirmation email, and saves the visit in PostgreSQL.
+5. Guest tracks the visit from the public tracking page by visitor ID.
+
+**Operator flow:**
+1. Company users log in to the web dashboard.
+2. Manage visitor queues, employees, users, and camera-based recognition screens.
+3. Upload employee photos for recognition training.
+4. API resets and trains the ML service with current visitor data.
 5. Camera and QR flows identify visitors or employees during onsite processing.
+
+---
+
+## Built With
+
+| Service | Stack | Directory |
+|---------|-------|-----------|
+| **Web** | Angular 21, Spartan UI, Tailwind CSS 4, Signals | `apps/web` |
+| **API** | Express 4.18, Sequelize 6, Joi, JWT, Nodemailer, MinIO SDK | `apps/api` |
+| **ML** | FastAPI 0.87, face_recognition 1.3, OpenCV | `apps/ml` |
+| **DB** | PostgreSQL 15 (Alpine) | Docker Compose |
+| **Storage** | MinIO (S3-compatible object storage) | Docker Compose |
+
+---
+
+## Features
+
+- OTP-verified visitor registration with email confirmation
+- QR code generation and delivery for visit tracking
+- Face recognition for visitor and employee identification
+- Real-time visitor queue management dashboard
+- Camera-based recognition and QR scanning workflows
+- Multi-company support with role-based access control
+- Employee photo enrollment and ML training pipeline
+- Public visit tracking without authentication
+- MinIO-backed asset storage for photos, selfies, and QR images
+- Idempotent database bootstrap with configurable seed data
+
+---
 
 ## Architecture
 
@@ -30,15 +97,17 @@ Angular Web (:8080)
      -> MinIO object storage (:9000/:9001)
 ```
 
-## Services
+### Core Flows
 
-| Service | Stack | Responsibility | Directory |
-|---|---|---|---|
-| Web | Angular 16, ng-zorro-antd, SCSS, ngrx | Public visit flow, operator dashboard, tracking UI | `apps/web` |
-| API | Express.js ESM, Sequelize, Joi, JWT, Nodemailer | Business logic, DB access, email flow, MinIO integration, ML orchestration | `apps/api` |
-| ML | FastAPI, face_recognition, OpenCV | Face registration, reset, delete, and recognition endpoints | `apps/ml` |
+**Visitor Request** — Registration starts in `apps/web/src/app/modules/visitor/`. Request payload goes to `apps/api/src/routes/visitor.route.js`. OTP verification via email utility and `/visitor/otp` UI route. After verification, selfie upload is stored in MinIO and recorded in PostgreSQL. QR email includes tracking link and QR image path from MinIO.
 
-## Repository layout
+**Recognition** — Employee and visitor assets feed `apps/api/src/routes/recognize.route.js`. API streams files from MinIO into the ML service. ML stores and resets face encodings locally. Recognition runs from face capture or QR scanning in the camera management UI.
+
+**Tracking** — Public users submit a visitor ID on the tracking page. API returns visitor details, status, and history. UI renders the timeline without authentication.
+
+---
+
+## Repository Layout
 
 ```
 visitation-tracker/
@@ -46,67 +115,44 @@ visitation-tracker/
   docker-compose.dev.yml
   .env.example
   apps/
-    web/
-      src/app/modules/
-        home/
-        visitor/
-        user/
-        dashboard/
-        management/
-        report/
-    api/
+    web/                        # Angular 21 frontend
+      src/app/
+        layouts/                # Operator + public layouts
+        pages/                  # Feature pages (dashboard, visitor, management, etc.)
+        components/ui/          # Spartan UI components
+        services/               # Auth, API, and utility services
+    api/                        # Express.js REST API
       src/
         controllers/
         routes/
         models/
         schemas/
         utils/
-    ml/
+    ml/                         # FastAPI face recognition service
       main.py
       model.py
 ```
 
-## Core functional flow
+---
 
-### Visitor request flow
+## Getting Started
 
-- Public registration starts in the Angular visitor module under `apps/web/src/app/modules/visitor/`.
-- The request payload is submitted to the API visitor endpoints under `apps/api/src/routes/visitor.route.js` and its controller.
-- OTP verification is handled through the email utility and the `/visitor/otp` UI route.
-- After verification, the selfie upload step sends a file to the API upload handler.
-- The API stores files in MinIO and records visitor data in PostgreSQL.
-- The QR email includes a tracking link and a QR image path served from MinIO.
+### Prerequisites
 
-### Recognition flow
+- **Docker + Docker Compose** for full-stack local orchestration
+- **Node.js 18+** for local frontend and API work outside Docker
+- **Python 3.8+** for local ML work outside Docker
+- **PostgreSQL 15+** if running the API locally without Docker
 
-- Employee and visitor image assets are used by the recognition setup endpoints under `apps/api/src/routes/recognize.route.js`.
-- The API streams files from MinIO into the ML service as needed.
-- The ML service stores and resets face encodings under its own local data folders.
-- Recognition can run from face capture or QR scanning in the camera management UI.
-
-### Tracking flow
-
-- Public users can open the tracking page and submit a visitor ID.
-- The API returns visitor details, current status, and tracking history.
-- The UI renders the current state and the visitation timeline without requiring authentication.
-
-## Local setup
-
-## Prerequisites
-
-- Docker and Docker Compose for full-stack local orchestration
-- Node.js 18+ for local frontend and API work outside Docker
-- Python 3.8+ for local ML work outside Docker
-- PostgreSQL 15+ if running the API locally without Docker
-
-## Environment
+### Environment
 
 Copy `.env.example` to `.env` and fill in values before startup.
 
-Important variables:
+<details>
+<summary>Environment variables reference</summary>
 
 | Variable | Purpose | Default |
-|---|---|---|
+|----------|---------|---------|
 | `DB_NAME` | PostgreSQL database | `visitation_tracker` |
 | `DB_USER` | PostgreSQL user | `postgres` |
 | `DB_PASS` | PostgreSQL password | `postgres` |
@@ -122,33 +168,35 @@ Important variables:
 | `MINIO_BASE_PATH` | Asset prefix inside bucket | `visitrack` |
 | `WEB_APP_URL` | Public app base URL | `http://localhost:8080` |
 | `STORAGE_PUBLIC_BASE_URL` | Public MinIO asset base URL | `http://localhost:9000/visitation-assets` |
-| `ADMIN_SEED_EMAIL` | Default seeded admin email | `admin@visitrack.com` |
-| `ADMIN_SEED_PASSWORD` | Default seeded admin password | `admin12345` |
-| `COMPANY_SEED_EMAIL` | Default seeded company email | `company@visitrack.com` |
-| `COMPANY_SEED_PASSWORD` | Default seeded company password | `company12345` |
+| `ADMIN_SEED_EMAIL` | Seeded admin email | `admin@visitrack.com` |
+| `ADMIN_SEED_PASSWORD` | Seeded admin password | `admin12345` |
+| `COMPANY_SEED_EMAIL` | Seeded company email | `company@visitrack.com` |
+| `COMPANY_SEED_PASSWORD` | Seeded company password | `company12345` |
 
-## Run with Docker Compose
+</details>
+
+### Run with Docker Compose
 
 ```bash
 docker compose up --build
 ```
 
-Expected local endpoints:
+Local endpoints after startup:
 
-- Web: `http://localhost:8080`
-- API: `http://localhost:3000`
-- ML: `http://localhost:8000`
-- MinIO API: `http://localhost:9000`
-- MinIO Console: `http://localhost:9001`
+| Service | URL |
+|---------|-----|
+| Web | `http://localhost:8080` |
+| API | `http://localhost:3000` |
+| ML | `http://localhost:8000` |
+| MinIO API | `http://localhost:9000` |
+| MinIO Console | `http://localhost:9001` |
 
-Notes for the full Docker path:
+> PostgreSQL stays internal to the Compose network.
+> Use `docker compose exec db psql -U postgres` for direct DB access.
+> MinIO buckets are created lazily by the API on first upload.
+> The API bootstraps tables and seeds default data on startup.
 
-- PostgreSQL stays internal to the Compose network and is not published to the host.
-- Use `docker compose exec db psql -U postgres` if you need direct access to the container database.
-- MinIO buckets are created lazily by the API when uploads occur.
-- The API bootstraps missing tables and seeds default admin, company, service, role, and visit-status data on startup unless the corresponding seed flags are disabled.
-
-## Run services individually
+### Run Services Individually
 
 ```bash
 # Web
@@ -167,63 +215,61 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-## Admin seed
-
-The API now includes an idempotent startup bootstrap for the database and core seed data.
-
-- Default admin email: `admin@visitrack.com`
-- Default admin password: `admin12345`
-- Default company email: `company@visitrack.com`
-- Default company password: `company12345`
-- Seeded roles: `Admin`, `Company`
-- Seeded services: `Platform Administration`, `General Meeting`, `Vendor Coordination`, `Executive Session`
-- Disable automatic seeding with `ADMIN_SEED_ENABLED=false` and or `COMPANY_SEED_ENABLED=false`
-- Run the seeder manually with `cd apps/api && npm run seed:data`
-
-## Run locally without Docker
+### Run Locally without Docker
 
 Use this path when Docker is unavailable or blocked on the machine.
-
-1. Copy `.env.local.example` to `.env`.
-2. Start local PostgreSQL, MinIO, and ML from Compose with `docker compose -f docker-compose.local.yml up -d db minio ml`.
-3. Keep the local MinIO defaults from `.env.local.example`, or point those vars at an existing MinIO-compatible server.
-4. Install the ML dependencies in Python before starting `uvicorn`.
-5. Start the services in this order: ML, API, then web.
-
-Recommended local startup sequence:
 
 ```bash
 # from repo root
 cp .env.local.example .env
 
-# terminal 0
+# start infrastructure (PostgreSQL, MinIO, ML)
 docker compose -f docker-compose.local.yml up -d db minio ml
 
-# terminal 1
-cd apps/api
-npm install
-npm run dev
+# start API
+cd apps/api && npm install && npm run dev
 
-# terminal 2
-cd apps/web
-npm install
-npm start
+# start Web (separate terminal)
+cd apps/web && npm install && npm start
 ```
 
-Known local blockers:
+<details>
+<summary>Local environment notes</summary>
 
-- The local Compose PostgreSQL service is exposed on `localhost:5543`, so `DB_PORT` must stay aligned with `.env.local.example`.
-- The local Compose MinIO service is exposed on `localhost:9000` with console `localhost:9001`.
-- The local Compose ML service is exposed on `localhost:8000` and avoids needing Python `pip` and `venv` packages inside WSL.
+- Local Compose PostgreSQL is exposed on `localhost:5543` — keep `DB_PORT` aligned with `.env.local.example`.
+- Local Compose MinIO is exposed on `localhost:9000` with console on `localhost:9001`.
+- Local Compose ML is exposed on `localhost:8000`, avoiding Python venv setup in WSL.
 - The app expects MinIO-compatible object storage for uploads and QR image URLs.
 - Full-stack `docker compose build` is available from WSL after Docker group access is configured.
 
-## Important endpoints
+</details>
 
-### API
+---
+
+## Admin Seed
+
+The API includes an idempotent startup bootstrap for the database and core seed data.
+
+| Setting | Value |
+|---------|-------|
+| Admin email | `admin@visitrack.com` |
+| Admin password | `admin12345` |
+| Company email | `company@visitrack.com` |
+| Company password | `company12345` |
+| Seeded roles | `Admin`, `Company` |
+| Seeded services | `Platform Administration`, `General Meeting`, `Vendor Coordination`, `Executive Session` |
+
+Disable with `ADMIN_SEED_ENABLED=false` or `COMPANY_SEED_ENABLED=false`.
+Run manually with `cd apps/api && npm run seed:data`.
+
+---
+
+## API Reference
+
+### REST API
 
 | Method | Path | Purpose |
-|---|---|---|
+|--------|------|---------|
 | `POST` | `/auth/login` | Operator login |
 | `POST` | `/visitor` | Create visitor record |
 | `POST` | `/visitor/upload/:id` | Upload visitor selfie |
@@ -235,10 +281,10 @@ Known local blockers:
 | `GET` | `/recognize/qr/:id` | Resolve a visitor by QR scan |
 | `GET` | `/option` | Fetch option lists for the UI |
 
-### ML
+### ML Service
 
 | Method | Path | Purpose |
-|---|---|---|
+|--------|------|---------|
 | `GET` | `/` | Service health check |
 | `POST` | `/recognize` | Recognize a visitor or employee |
 | `POST` | `/visitor/add` | Add visitor face embedding |
@@ -248,18 +294,24 @@ Known local blockers:
 | `DELETE` | `/visitor/delete` | Remove one visitor embedding |
 | `DELETE` | `/employee/delete` | Remove one employee embedding |
 
-## Data model overview
+---
 
-- `User`: operator and company accounts
-- `Visitor`: visitor identity, schedule, and uploaded assets
-- `Employee`: employee enrollment records for recognition
-- `Tracking`: visitation status history
-- `VisitStatus`: status lookup used across the visit timeline
-- `Role`: authorization layer for operator access
-- `Service`: company service classification
-- `OTP`: one-time-password records for visitor email verification
+## Data Model
 
-## Development rules
+| Entity | Description |
+|--------|-------------|
+| `User` | Operator and company accounts |
+| `Visitor` | Visitor identity, schedule, and uploaded assets |
+| `Employee` | Employee enrollment records for recognition |
+| `Tracking` | Visitation status history |
+| `VisitStatus` | Status lookup used across the visit timeline |
+| `Role` | Authorization layer for operator access |
+| `Service` | Company service classification |
+| `OTP` | One-time-password records for visitor email verification |
+
+---
+
+## Development Rules
 
 1. Use single-line comments only.
 2. Keep API code in the existing controller, route, schema, and utility layout.
@@ -267,7 +319,9 @@ Known local blockers:
 4. Use environment variables for configurable URLs and credentials.
 5. Validate incoming API payloads with Joi.
 
-## Verification guidance
+---
+
+## Verification Guidance
 
 1. Run the frontend build after UI changes.
 2. Run the API with the current env file and confirm MinIO, DB, and ML connectivity.
@@ -275,6 +329,8 @@ Known local blockers:
 4. For visitor flow fixes, verify OTP routing, selfie upload, and public tracking.
 5. For recognition fixes, verify the ML service can be reset, trained, and queried from the API.
 
+---
+
 ## License
 
-MIT
+[MIT](LICENSE) - Aldova Guswantri

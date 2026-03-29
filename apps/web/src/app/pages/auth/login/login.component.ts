@@ -25,7 +25,7 @@ import { LogoComponent } from '../../../components/shared/logo.component';
       <div class="w-full">
         <!-- Branded Header -->
         <div class="mb-10 text-center">
-          <div class="mx-auto mb-4">
+          <div class="mb-4 flex justify-center">
             <app-logo [size]="56" />
           </div>
           <h1 class="font-heading text-2xl font-bold tracking-tight text-foreground">Welcome to VISITRACK</h1>
@@ -138,7 +138,7 @@ export class LoginComponent {
     const { email, password, remember } = this.form.value;
     this.authService.login({ email, password }).subscribe({
       next: (res: any) => {
-        this.authService.setToken(res.token);
+        this.authService.setToken(res.accessToken);
         if (remember) {
           localStorage.setItem('remember', 'true');
         }

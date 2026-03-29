@@ -5,7 +5,7 @@ import { Component, input } from '@angular/core';
   template: `
     <svg [attr.width]="size()" [attr.height]="size()" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
       <rect width="32" height="32" rx="6" fill="#1a1a3e" />
-      <text x="16" y="24" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="22" fill="#4ea8de">V</text>
+      <path d="M9 8 L16 26 L23 8 L19.5 8 L16 19 L12.5 8 Z" fill="#4ea8de" />
     </svg>
   `,
 })

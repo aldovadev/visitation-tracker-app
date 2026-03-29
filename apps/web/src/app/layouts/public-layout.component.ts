@@ -36,7 +36,8 @@ import { LogoComponent } from '../components/shared/logo.component';
             </a>
           </nav>
 
-          <a routerLink="/login" hlmBtn variant="default" size="sm" class="gap-2">
+          <a routerLink="/login" hlmBtn variant="outline" size="sm"
+             class="gap-2 rounded-lg border-primary/30 px-4 py-2 text-primary hover:bg-primary hover:text-primary-foreground">
             <ng-icon name="lucideLogIn" class="h-4 w-4" />
             Sign In
           </a>
