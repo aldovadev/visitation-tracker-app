@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
+import { otpTokenSecret } from '../utils/tokenSecrets.js';
 
 dotenv.config();
 
@@ -20,7 +21,7 @@ const verifyEmail = (req, res, next) => {
 
     const token = authHeader.split(' ')[1];
 
-    jwt.verify(token, process.env.OTP_TOKEN_SECRET, (err, decoded) => {
+    jwt.verify(token, otpTokenSecret, (err, decoded) => {
         if (err)
             return res.status(403).send({
                 message: 'Email verification required',

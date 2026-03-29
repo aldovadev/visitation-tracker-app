@@ -1,31 +1,21 @@
-#BUILD STAGE USING PYTHON 3.8
-FROM python:3.8
+FROM python:3.8-bullseye
 
-# Set the working directory inside the container
-WORKDIR /
+WORKDIR /app
 
-COPY ./ ./
+RUN apt-get update && apt-get install -y --no-install-recommends \
+  build-essential \
+  cmake \
+  libglib2.0-0 \
+  libsm6 \
+  libxext6 \
+  libxrender1 \
+  && rm -rf /var/lib/apt/lists/*
 
-#Upgrade Pip
-RUN pip install --upgrade pip
+COPY requirements.txt ./
 
-# Install virtualenv
-RUN pip install virtualenv
+RUN pip install --no-cache-dir --upgrade pip && \
+  pip install --no-cache-dir -r requirements.txt
 
-# Remove the existing virtual environment if it exists
-RUN rm -rf venv
+COPY . .
 
-# Create a virtual environment
-RUN virtualenv venv --python=python3.8
-
-# Activate the virtual environment
-RUN /bin/bash -c "source venv/bin/activate"
-
-# Install cmake and dlib inside the virtual environment
-RUN /bin/bash -c "source venv/bin/activate && pip install cmake dlib"
-
-# Install the Python dependencies from requirements.txt
-RUN /bin/bash -c "source venv/bin/activate && pip install -r requirements.txt"
-
-# Command to run the FastAPI application
-CMD ["/bin/bash", "-c", "source venv/bin/activate && uvicorn main:app --host 0.0.0.0 --port 8000"]
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

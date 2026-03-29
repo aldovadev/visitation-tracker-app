@@ -1,0 +1,63 @@
+<nav class="navbar navbar-dark navbar-expand-lg public-topbar">
+  <div class="container-fluid p-0">
+    <div class="px-2 d-flex justify-content-between" style="width: 100%">
+      <a class="navbar-brand px-3 py-2" href="/">
+        <span class="brand-wordmark brand-wordmark--light">VISITRACK</span>
+        <span class="brand-caption brand-caption--light">Face capture</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+        aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon text-white"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo02" style="background: #232d3f">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-flex justify-content-end align-items-center"
+        style="background: #232d3f; margin-right: 20px">
+        <li class="nav-item mx-2 my-2">
+          <a href="https://api.whatsapp.com/send?phone=6282285106123&text=Hallo! Saya tertarik untuk menggunakan layanan anda"
+            target="_blank" class="btn btn-light">
+            Contact Team
+          </a>
+        </li>
+        <li class="nav-item mx-2 my-2">
+          <button class="btn btn-info text-white" routerLink="login">
+            Login
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<div class="public-shell d-flex justify-content-center align-items-center">
+  <div class="public-card public-card--compact">
+    <div class="d-flex justify-content-center align-items-center flex-column" style="padding: 32px">
+      <div class="public-section-header">
+        <div class="visitrack-pill mb-3">Recognition setup</div>
+        <h3 class="public-title text-center" style="font-size: clamp(1.8rem, 2.5vw, 2.5rem);">Upload a clear selfie</h3>
+        <h5 class="public-subtitle text-center">Use a front-facing, well-lit image so the recognition service can
+          process your visit correctly.</h5>
+      </div>
+      <div class="d-flex flex-column">
+        <div class="d-flex justify-content-center align-items-center flex-column gap-2 mt-4">
+          <!-- [nzCustomRequest]="handleUpload" -->
+          <nz-upload [(nzFileList)]="pictureList" [nzBeforeUpload]="beforeUpload">
+            <button nz-button>
+              <span nz-icon nzType="upload"></span>
+              Select File
+            </button>
+          </nz-upload>
+          <button nz-button [nzType]="'primary'" (click)="startUpload()" [disabled]="pictureList.length === 0"
+            style="margin-top: 16px">
+            {{ "Start Upload" }}
+          </button>
+        </div>
+        <h5 style="font-size: 14px; margin-top: 10px;" class="text-center">Reference example</h5>
+        <img src="../../../../assets/mock.png" alt="mock selfie" style="height: 150px; margin-top: 10px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="public-footer">VISITRACK digital visitation platform</footer>

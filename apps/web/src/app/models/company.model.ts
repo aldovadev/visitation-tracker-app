@@ -9,7 +9,7 @@ export interface AddCompany {
   userRole: string;
 }
 
-export interface company {
+export interface Company {
   id: number;
   companyName: string;
   email: string;

@@ -8,6 +8,7 @@ import corsOptions from './config/corsOptions.js';
 import credentials from './config/credentials.js';
 import compression from 'compression';
 import db from './config/database.js';
+import bootstrapDatabase from './utils/bootstrapDatabase.js';
 
 import { requestLogger, errorLogger } from './utils/eventLogger.js';
 
@@ -34,17 +35,6 @@ app.use(bodyParser.json({ limit: '50mb' }));
 app.use(bodyParser.urlencoded({ limit: '50mb', extended: true }));
 app.use(cookieParser());
 
-// Sync database and check connection
-(async () => {
-    // await db.sync({ alter: true });
-    try {
-        await db.authenticate();
-        console.log('Database connection has been established successfully.');
-    } catch (error) {
-        console.error('Unable to connect to the database:', error);
-    }
-})();
-
 // Using route from file routes
 app.use('/user', userRoute);
 app.use('/visitor', visitorRoute);
@@ -56,7 +46,7 @@ app.use('/recognize', recognizeRoute);
 // Default get endpoint route
 app.get('/', async (req, res) => {
     res.json({
-        status: 'Server ASA is running!'
+        status: 'VISITRACK API is running!'
     });
 });
 
@@ -67,6 +57,26 @@ const PORT = process.env.APP_PORT || 8080;
 app.use(errorLogger);
 
 // Listening to PORT
-app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
-});
+const startServer = async () => {
+    try {
+        const seededData = await bootstrapDatabase();
+        console.log('Database connection has been established successfully.');
+
+        if (seededData.adminUser) {
+            console.log(`Admin seed is ready for ${seededData.adminUser.email}`);
+        }
+
+        if (seededData.companyUser) {
+            console.log(`Company seed is ready for ${seededData.companyUser.email}`);
+        }
+
+        app.listen(PORT, () => {
+            console.log(`Server is running at http://localhost:${PORT}`);
+        });
+    } catch (error) {
+        console.error('Unable to connect to the database:', error);
+        process.exit(1);
+    }
+};
+
+void startServer();

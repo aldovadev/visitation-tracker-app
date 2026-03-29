@@ -1,0 +1,22 @@
+<div class="management-shell">
+  <section class="operator-page-header">
+    <div class="operator-page-heading">
+      <div class="visitrack-pill">Employee enrollment</div>
+      <h2 class="operator-page-title">Keep recognition-ready employee records current</h2>
+      <p class="operator-page-description">
+        Maintain employee profiles, image quality, and recognition data so onsite verification stays fast and reliable.
+      </p>
+    </div>
+  </section>
+
+  <section class="operator-card operator-card--section">
+    <nz-tabset class="management-tabs">
+      <nz-tab [nzTitle]="tab1Title"><app-employee-data></app-employee-data></nz-tab>
+      <ng-template #tab1Title>
+        <span>All Employee</span>
+      </ng-template>
+    </nz-tabset>
+  </section>
+
+  <footer class="management-footer">VISITRACK digital visitation platform</footer>
+</div>

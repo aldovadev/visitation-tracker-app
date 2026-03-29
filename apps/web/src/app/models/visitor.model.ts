@@ -1,4 +1,4 @@
-export interface newVisitor {
+export interface NewVisitor {
   name: string;
   email: string;
   phoneNumber: string;
@@ -11,19 +11,19 @@ export interface newVisitor {
   visitReason: string;
 }
 
-export interface otp {
+export interface Otp {
   email: string;
   otpCode: string;
 }
 
-export interface visitorResponse {
+export interface VisitorResponse {
   message: string;
   status: string;
   company: string;
-  data: visitorData[];
+  data: VisitorData[];
 }
 
-export interface visitorData {
+export interface VisitorData {
   id: string;
   name: string;
   email: string;
@@ -40,35 +40,29 @@ export interface visitorData {
   photoPath: string;
   createdAt: string;
   updatedAt: string;
-  origin: {
-    companyName: string
-  };
-  destination: {
-    companyName: string
-  };
-  status: {
-    statusName: string
-  };
+  origin: { companyName: string };
+  destination: { companyName: string };
+  status: { statusName: string };
 }
 
-export interface visitorStatus {
+export interface VisitorStatus {
   id: string;
   statusId: number;
 }
 
-export interface statusId {
+export interface StatusId {
   id: number;
   statusName: string;
   statusId: number;
 }
 
-export interface visitorProfile {
+export interface VisitorProfile {
   message: string;
-  data: visitorData;
+  data: VisitorData;
   url: string;
 }
 
-export interface trackingVisit {
+export interface TrackingVisit {
   message: string;
   status: string;
   data: {
@@ -88,28 +82,20 @@ export interface trackingVisit {
     photoPath: string;
     createdAt: string;
     updatedAt: string;
-    origin: {
-      companyName: string;
-    };
-    destination: {
-      companyName: string;
-    };
-    status: {
-      statusName: string;
-    };
+    origin: { companyName: string };
+    destination: { companyName: string };
+    status: { statusName: string };
   };
   url: string;
-  tracking: {
-    visitorId: string;
-    visitNumber: string;
-    statusFrom: number;
-    statusTo: number;
-    updatedAt: string;
-    from: {
-      statusName: string;
-    };
-    to: {
-      statusName: string;
-    };
-  }[];
+  tracking: TrackingEntry[];
+}
+
+export interface TrackingEntry {
+  visitorId: string;
+  visitNumber: string;
+  statusFrom: number;
+  statusTo: number;
+  updatedAt: string;
+  from: { statusName: string };
+  to: { statusName: string };
 }

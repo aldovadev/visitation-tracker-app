@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="VT favicon">
+  <defs>
+    <linearGradient id="vtGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19a7ce" />
+      <stop offset="100%" stop-color="#0b1f33" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#vtGradient)" />
+  <path d="M27 34h20l17 45 17-45h20L73 97H55L27 34Z" fill="#ffffff" />
+  <path d="M76 34h25v14H90v46H76V34Z" fill="#b7e6f3" />
+</svg>

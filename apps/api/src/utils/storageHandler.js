@@ -4,9 +4,10 @@ import { PassThrough } from 'stream';
 const minioEndpoint = process.env.MINIO_ENDPOINT || 'minio';
 const minioPort = Number(process.env.MINIO_PORT || 9000);
 const minioUseSSL = String(process.env.MINIO_USE_SSL || 'false').toLowerCase() === 'true';
-const minioAccessKey = process.env.MINIO_ROOT_USER || 'minioadmin';
-const minioSecretKey = process.env.MINIO_ROOT_PASSWORD || 'minioadmin';
+const minioAccessKey = process.env.MINIO_ACCESS_KEY || 'minioadmin';
+const minioSecretKey = process.env.MINIO_SECRET_KEY || 'minioadmin';
 const bucketName = process.env.MINIO_BUCKET || 'visitation-assets';
+const minioBasePath = (process.env.MINIO_BASE_PATH || '').replace(/^\/+|\/+$/g, '');
 
 const client = new Client({
 	endPoint: minioEndpoint,
@@ -45,6 +46,11 @@ const ensureBucket = async () => {
 	isBucketReady = true;
 };
 
+const buildObjectName = (objectName) => {
+	const normalizedObjectName = String(objectName || '').replace(/^\/+/, '');
+	return minioBasePath ? `${minioBasePath}/${normalizedObjectName}` : normalizedObjectName;
+};
+
 const upload = async (filePath, options = {}) => {
 	await ensureBucket();
 
@@ -53,22 +59,24 @@ const upload = async (filePath, options = {}) => {
 		metadata['Cache-Control'] = options.metadata.cacheControl;
 	}
 
-	await client.fPutObject(bucketName, options.destination, filePath, metadata);
+	await client.fPutObject(bucketName, buildObjectName(options.destination), filePath, metadata);
 };
 
 const file = (objectName) => ({
 	delete: async () => {
 		await ensureBucket();
-		await client.removeObject(bucketName, objectName);
+		await client.removeObject(bucketName, buildObjectName(objectName));
 	},
 	move: async (newObjectName) => {
 		await ensureBucket();
-		await client.copyObject(bucketName, newObjectName, `/${bucketName}/${objectName}`);
-		await client.removeObject(bucketName, objectName);
+		const currentObjectName = buildObjectName(objectName);
+		const nextObjectName = buildObjectName(newObjectName);
+		await client.copyObject(bucketName, nextObjectName, `/${bucketName}/${currentObjectName}`);
+		await client.removeObject(bucketName, currentObjectName);
 	},
 	createReadStream: () => {
 		const out = new PassThrough();
-		client.getObject(bucketName, objectName, (error, dataStream) => {
+		client.getObject(bucketName, buildObjectName(objectName), (error, dataStream) => {
 			if (error) {
 				out.emit('error', error);
 				return;
@@ -83,7 +91,8 @@ const bucket = {
 	upload,
 	file,
 	ensureBucket,
-	bucketName
+	bucketName,
+	basePath: minioBasePath
 };
 
 export default bucket;

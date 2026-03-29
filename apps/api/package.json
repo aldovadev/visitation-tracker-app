@@ -6,7 +6,10 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon --delay 500ms src/index.js"
+    "dev": "nodemon --delay 500ms src/index.js",
+    "seed:admin": "node src/scripts/seedAdmin.js",
+    "seed:data": "node src/scripts/seedAdmin.js",
+    "seed:demo": "node src/scripts/seedDemo.js"
   },
   "keywords": [
     "express.js",

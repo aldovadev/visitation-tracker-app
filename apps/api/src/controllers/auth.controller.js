@@ -7,6 +7,7 @@ import authSchema from '../schemas/auth.schema.js';
 import InternalErrorHandler from '../utils/errorHandler.js';
 import userModel from '../models/user.model.js';
 import otpModel from '../models/otp.model.js';
+import { accessTokenSecret, refreshTokenSecret, otpTokenSecret } from '../utils/tokenSecrets.js';
 
 const handleLogin = async (req, res) => {
     const { error } = authSchema.validate(req.body);
@@ -36,7 +37,7 @@ const handleLogin = async (req, res) => {
                         userRole: userData.userRole
                     }
                 },
-                process.env.ACCESS_TOKEN_SECRET,
+                accessTokenSecret,
                 { expiresIn: '30m' }
             );
 
@@ -44,7 +45,7 @@ const handleLogin = async (req, res) => {
                 {
                     email: userData.email
                 },
-                process.env.REFRESH_TOKEN_SECRET,
+                refreshTokenSecret,
                 { expiresIn: '1d' }
             );
 
@@ -136,7 +137,7 @@ const handleRefreshToken = async (req, res) => {
 
     if (!userData) return res.status(403).send({ message: 'Forbidden access', error: 'forbidden' });
 
-    jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET, (err, decoded) => {
+    jwt.verify(refreshToken, refreshTokenSecret, (err, decoded) => {
         if (err || userData.email !== decoded.email) res.status(403).send({ message: 'Forbidden access', error: 'forbidden' });
 
         const accessToken = jwt.sign(
@@ -147,7 +148,7 @@ const handleRefreshToken = async (req, res) => {
                     userRole: userData.userRole
                 }
             },
-            process.env.ACCESS_TOKEN_SECRET,
+            accessTokenSecret,
             { expiresIn: '15m' }
         );
         res.status(200).send({ message: 'Refresh token success', accessToken: accessToken });
@@ -246,7 +247,7 @@ const handleVerifyOTP = async (req, res) => {
             {
                 email: existingOtp.email
             },
-            process.env.OTP_TOKEN_SECRET,
+            otpTokenSecret,
             { expiresIn: '7d' }
         );
 

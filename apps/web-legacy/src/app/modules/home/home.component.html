@@ -1,0 +1,111 @@
+<nav class="navbar navbar-dark navbar-expand-lg public-topbar">
+  <div class="container-fluid p-0">
+    <div class="px-2 d-flex justify-content-between" style="width: 100%">
+      <a class="navbar-brand px-3 py-2" href="/">
+        <span class="brand-wordmark brand-wordmark--light">VISITRACK</span>
+        <span class="brand-caption brand-caption--light">Visitor orchestration with face recognition</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+        aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon text-white"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarTogglerDemo02" style="background: #232d3f">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-flex justify-content-end align-items-center"
+        style="background: #232d3f; margin-right: 20px">
+        <li class="nav-item mx-2 my-2">
+          <a href="https://api.whatsapp.com/send?phone=6282285106123&text=Hallo! Saya tertarik untuk menggunakan layanan anda"
+            target="_blank" class="btn btn-light">
+            Contact Team
+          </a>
+        </li>
+        <li class="nav-item mx-2 my-2">
+          <a class="btn btn-info text-white" routerLink="login">
+            Login
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="public-shell home" style="width: 100vw; position: relative">
+  <div class="home-wrapper">
+    <section class="hero-card">
+      <div class="visitrack-pill hero-kicker">VISITRACK platform</div>
+      <h1 class="public-title">A cleaner visitor journey from request to recognition.</h1>
+      <p class="hero-copy">
+        VISITRACK helps teams collect visit requests, verify guests by OTP, capture face data for recognition,
+        and track every status change from arrival to completion in one flow.
+      </p>
+      <div class="hero-actions">
+        <button class="hero-button hero-button--primary" routerLink="visitor">Create visitation request</button>
+        <button class="hero-button hero-button--secondary" (click)="modalVisible = true">Track existing visit</button>
+      </div>
+      <div class="signal-grid">
+        <article class="signal-item">
+          <h6>Visitor onboarding</h6>
+          <p>Collect visitor details, verify the email with OTP, then upload a selfie for face-based validation.</p>
+        </article>
+        <article class="signal-item">
+          <h6>Operational control</h6>
+          <p>Let company users manage visitors, employees, camera stations, and visit status updates from one dashboard.
+          </p>
+        </article>
+        <article class="signal-item">
+          <h6>Recognition ready</h6>
+          <p>Use QR codes or face recognition workflows backed by the ML service to speed up confirmation onsite.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="action-column">
+      <article class="action-card">
+        <span class="action-eyebrow">For guests</span>
+        <h2 class="action-title">Request your visit in a few guided steps.</h2>
+        <p class="action-copy">
+          Fill in your visit details, confirm the OTP sent to your email, upload a clear selfie, and receive your
+          QR-linked confirmation.
+        </p>
+        <button class="action-button" routerLink="visitor">Start registration</button>
+      </article>
+
+      <article class="action-card">
+        <span class="action-eyebrow">For follow-up</span>
+        <h2 class="action-title">Track status without logging in.</h2>
+        <p class="action-copy">
+          Use your visitor ID to check approval progress, destination details, and the latest recorded visitation
+          history.
+        </p>
+        <button class="action-button" (click)="modalVisible = true">Open tracking</button>
+      </article>
+    </div>
+  </div>
+</div>
+
+<footer class="public-footer">VISITRACK digital visitation platform</footer>
+
+<nz-modal [nzVisible]="modalVisible" [nzTitle]="title" [nzContent]="content" [nzFooter]="footer"
+  (nzOnCancel)="closeModal()">
+  <ng-template #title>
+    <h4 style="text-align: center">Track Visitation</h4>
+  </ng-template>
+  <ng-template #content>
+    <form [formGroup]="trackingForm">
+      <nz-form-label nzFor="visit_id">VISITOR ID</nz-form-label>
+      <nz-form-item>
+        <nz-form-control>
+          <textarea formControlName="id" rows="4" nz-input placeholder="Input Visitor ID"></textarea>
+          <span style="color: red; font-size: 12px" *ngIf="this.trackingForm.get('id')?.hasError('required')">This Field
+            is Required</span>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-template>
+  <ng-template #footer>
+    <button nz-button nzType="default" (click)="closeModal()">Cancel</button>
+    <button nz-button nzType="primary" [nzLoading]="confirmLoading" (click)="confirmModal()">
+      Search
+    </button>
+  </ng-template>
+</nz-modal>
